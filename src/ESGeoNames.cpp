@@ -39,10 +39,9 @@ getAndRetainSharedDataObject() {
     }
     modifyLock->lock();
     if (!sharedData) {
-        ESAssert(sharedDataRefCount == 0);
         sharedData = new ESGeoNamesData;
-        sharedDataRefCount = 1;
     }
+    ++sharedDataRefCount;  // every ESGeoNames counts, not just the first, or the last one out would never clear the storage
     modifyLock->unlock();
 }
 
